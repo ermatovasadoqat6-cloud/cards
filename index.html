@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Card Uniche e Differenti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Grid Layout Responsivo */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Stile Base della Card */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Header della Card con Gradiente */
+        .card-header {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* Corpo della Card */
+        .card-body {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 12px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .card-text {
+            font-size: 0.925rem;
+            color: #475569;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Bottone e Azioni */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .card-price {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 1.1rem;
+        }
+
+        .card-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #fff;
+            transition: opacity 0.2s;
+        }
+
+        .card-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Esplora le Nostre Risorse</h1>
+        <p>50 card uniche generate dinamicamente con stili, categorie e contenuti differenti.</p>
+    </header>
+
+    <div class="card-grid" id="grid-container"></div>
+
+    <script>
+        // Dati diversificati per generare 50 card uniche
+        const categories = ["Tecnologia", "Design", "Business", "Sviluppo Web", "Marketing", "Fotografia", "Stile di Vita", "Finanza"];
+
+        const icons = ["💻", "🎨", "🚀", "🌐", "📈", "📷", "🌿", "💰", "⚡", "🧠", "🛠️", "📊", "🤖", "🎮", "🔑", "🎵"];
+
+        const gradients = [
+            "linear-gradient(135deg, #f6d365 0%, #fda085 100%)",
+            "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)",
+            "linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%)",
+            "linear-gradient(135deg, #fee140 0%, #fa709a 100%)",
+            "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+            "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)",
+            "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+            "linear-gradient(135deg, #30cfd0 0%, #330867 100%)",
+            "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+            "linear-gradient(135deg, #5ff3a0 0%, #00c74f 100%)",
+            "linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%)"
+        ];
+
+        const verbs = ["Scopri", "Impara", "Sviluppa", "Ottimizza", "Crea", "Guida", "Analizza", "Gestisci", "Esplora", "Costruisci"];
+        const nouns = ["il Futuro", "la Strategia", "il Codice", "il Design", "le Competenze", "i Dati", "l'Innovazione", "il Successo", "i Progetti", "le Idee"];
+        const descriptions = [
+            "Unisciti a noi per esplorare nuove metodologie e strumenti pratici.",
+            "Ottimizza il tuo flusso di lavoro quotidiano con tecniche collaudate.",
+            "Una guida completa passo dopo passo adatta a professionisti e principianti.",
+            "Scopri i segreti nascosti del settore per superare la concorrenza.",
+            "Migliora le tue abilità con questo modulo interattivo e focalizzato.",
+            "Analisi approfondita dei trend emergenti che modelleranno il mercato."
+        ];
+
+        const colors = ["#ff6b6b", "#4dabf7", "#51cf66", "#fcc419", "#ff922b", "#845ef7", "#cc5de8", "#20c997"];
+
+        const container = document.getElementById('grid-container');
+
+        // Ciclo per creare 50 card completamente diverse
+        for (let i = 1; i <= 50; i++) {
+            // Selezione casuale o algoritmica basata sull'indice per evitare ripetizioni monotone
+            const category = categories[i % categories.length];
+            const icon = icons[i % icons.length];
+            const gradient = gradients[i % gradients.length];
+            const catColor = colors[i % colors.length];
+
+            const title = `${verbs[(i * 3) % verbs.length]} ${nouns[(i + 2) % nouns.length]} Vol. ${i}`;
+            const desc = descriptions[(i * 7) % descriptions.length] + " Ideale per accelerare i tuoi risultati aziendali.";
+            const price = (19.99 + (i * 2.5)).toFixed(2);
+
+            // Generazione del codice HTML della card
+            container.innerHTML += `
+                <div class="card">
+                    <div class="card-header" style="background: ${gradient};">
+                        <span>${icon}</span>
+                        <div class="card-badge">ID: #${1000 + i}</div>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-category" style="color: ${catColor};">${category}</div>
+                            <h3 class="card-title">${title}</h3>
+                            <p class="card-text">${desc}</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="card-price">€${price}</span>
+                            <a href="#" class="card-btn" style="background-color: ${catColor};">Dettagli</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>
